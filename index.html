@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="NJHihOPoxhMgjlM20nKs-5L0byli69e051ekLOflWjM" />
+  <title>AI Coding Bug Report Prompt Builder (Claude Code &amp; Cursor) — Auto Secret Redaction</title>
+  <meta name="description" content="Free local-first bug report prompt builder for Claude Code, Cursor, Codex, and Windsurf. Automatically redacts Bearer tokens, JWTs, API keys, and emails locally in your browser and formats a strict root-cause XML prompt." />
+  <link rel="canonical" href="https://wei1212wei.github.io/ai-bug-prompt-builder/" />
+  <meta property="og:title" content="AI Coding Bug Report Prompt Builder — Local Secret Redaction for Claude Code &amp; Cursor" />
+  <meta property="og:description" content="Turn messy console errors and failed API logs into a root-cause prompt for Claude Code / Cursor while stripping Bearer tokens, API keys, and emails locally." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wei1212wei.github.io/ai-bug-prompt-builder/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI Coding Bug Report Prompt Builder with Local Secret Redaction",
+    "url": "https://wei1212wei.github.io/ai-bug-prompt-builder/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1120; --card:#111c30; --ink:#f8fafc; --muted:#94a3b8; --border:#233554; --teal:#2dd4bf; --amber:#fbbf24; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    .topbar { background:#060a14; border-bottom:1px solid var(--border); padding:9px 16px; font-size:13px; }
+    .topbar-inner { max-width:1160px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; align-items:center; }
+    .topbar a { color:#cbd5e1; text-decoration:none; font-weight:600; margin-right:12px; }
+    .topbar a:hover, .topbar a.active { color:var(--teal); }
+    .wrap { max-width:1160px; margin:0 auto; padding:22px 16px 56px; }
+    .hero { background:linear-gradient(135deg,#1e1b4b 0%,#0f766e 100%); border:1px solid #233554; border-radius:16px; padding:24px; margin-bottom:20px; }
+    .hero h1 { margin:0 0 8px; font-size:clamp(22px,3vw,30px); }
+    .hero p { margin:0 0 12px; color:#e0f2fe; font-size:15px; }
+    .badges { display:flex; flex-wrap:wrap; gap:8px; }
+    .badge { font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.22); }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+    @media (max-width:900px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:16px; }
+    .card h2 { margin:0 0 10px; font-size:16.5px; }
+    label.f { display:block; font-size:12.5px; font-weight:700; color:#cbd5e1; margin-top:10px; }
+    input[type="text"], select, textarea { width:100%; margin-top:4px; background:#090f1c; color:#e2e8f0; border:1px solid #334155; border-radius:8px; padding:9px 10px; font-family:inherit; font-size:13.5px; }
+    textarea { min-height:82px; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:12.5px; resize:vertical; }
+    .chk-row { display:flex; flex-wrap:wrap; gap:14px; margin-top:12px; }
+    label.chk { display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:600; cursor:pointer; }
+    pre.output { background:#090f1c; border:1px solid #334155; border-radius:10px; padding:14px; white-space:pre-wrap; word-break:break-word; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:12.5px; line-height:1.55; color:#e2e8f0; margin:0 0 12px; min-height:280px; }
+    .redact-pill { display:inline-block; background:#14532d; color:#86efac; font-size:12px; font-weight:800; padding:4px 10px; border-radius:999px; margin-bottom:10px; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:9px 14px; border-radius:9px; border:1px solid transparent; font-size:13.5px; font-weight:700; cursor:pointer; text-decoration:none; font-family:inherit; }
+    .btn-primary { background:#0f766e; color:#fff; }
+    .btn-amber { background:var(--amber); color:#0f172a; }
+    .btn-outline { background:transparent; color:#e2e8f0; border-color:#334155; }
+    .cta { background:linear-gradient(135deg,#1e293b 0%,#134e4a 100%); border:2px solid var(--amber); border-radius:14px; padding:18px 20px; }
+    .cta h3 { margin:0 0 6px; color:#fde68a; font-size:17px; }
+    .cta p { margin:0 0 12px; font-size:13.5px; color:#e2e8f0; }
+    .toast { font-size:12.5px; font-weight:700; color:var(--teal); }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <strong>LocalFirst Indie Dev Tools</strong>
+      <nav>
+        <a href="https://wei1212wei.github.io/">🏠 Tools Hub</a>
+        <a href="https://wei1212wei.github.io/ai-bug-prompt-builder/" class="active">🐞 AI Bug Prompt Builder</a>
+        <a href="https://wei1212wei.github.io/chrome-mv3-manifest-checker/">🔍 MV3 Manifest Checker</a>
+        <a href="https://chromewebstore.google.com/detail/aeoneefmlabomggfjonapljhbljdmcfh" target="_blank" rel="noopener">FixPacket (CWS)</a>
+        <a href="https://chromewebstore.google.com/detail/jclkpgodcmhoadkmnmceokpgiacocmod" target="_blank" rel="noopener">PromptSlash (CWS)</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <h1>AI Coding Bug Report Prompt Builder (Claude Code &amp; Cursor)</h1>
+      <p>Stop pasting raw logs that leak tokens and make AI guess blindly. Build a structured root-cause XML prompt with automatic client-side secret redaction (Bearer tokens, JWTs, API keys &amp; emails).</p>
+      <div class="badges">
+        <span class="badge">🔒 100% Local Secret Redaction</span>
+        <span class="badge">🎯 Forces Root-Cause + Minimal Diff + Regression Test</span>
+        <span class="badge">🆓 Free · Zero Login · Zero Upload</span>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>1. Paste Bug Details</h2>
+        <div class="btn-row" style="margin-bottom:8px;">
+          <button type="button" class="btn btn-outline" id="loadSampleBtn">🧪 Load Sample API 500 + Secret Log</button>
+          <button type="button" class="btn btn-outline" id="clearBtn">Clear</button>
+        </div>
+
+        <label class="f" for="stackSelect">Tech Stack
+          <select id="stackSelect"></select>
+        </label>
+        <label class="f" for="summaryInput">1-Sentence Bug Summary
+          <input type="text" id="summaryInput" placeholder="e.g., Checkout button stays spinning after /api/checkout returns 500" />
+        </label>
+        <label class="f" for="expectedInput">Expected Behavior
+          <input type="text" id="expectedInput" placeholder="e.g., Show error toast and re-enable submit button" />
+        </label>
+        <label class="f" for="actualInput">Actual Behavior
+          <input type="text" id="actualInput" placeholder="e.g., Unhandled TypeError freezes spinner forever" />
+        </label>
+        <label class="f" for="consoleInput">Console Error / Stack Trace
+          <textarea id="consoleInput" placeholder="Paste browser or server stack trace..."></textarea>
+        </label>
+        <label class="f" for="networkInput">Failed Network Request / Headers (secrets auto-redacted)
+          <textarea id="networkInput" placeholder="e.g., POST /api/checkout 500 Authorization: Bearer ..."></textarea>
+        </label>
+        <label class="f" for="reproInput">Repro Steps (optional)
+          <textarea id="reproInput" placeholder="1. Open /checkout&#10;2. Click Pay Now with empty coupon"></textarea>
+        </label>
+
+        <div class="chk-row">
+          <label class="chk"><input type="checkbox" id="redactChk" checked /><span>Auto-redact Bearer tokens, JWTs, API keys &amp; emails</span></label>
+          <label class="chk"><input type="checkbox" id="testChk" checked /><span>Require a minimal regression test</span></label>
+        </div>
+      </section>
+
+      <section>
+        <div class="card">
+          <h2>2. Copy-Ready Prompt for Claude Code / Cursor / Codex</h2>
+          <div class="redact-pill" id="redactBadge">🛡️ 0 secrets redacted locally</div>
+          <pre class="output" id="promptOut"></pre>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="copyBtn">📋 Copy Prompt</button>
+            <span class="toast" id="copyToast"></span>
+          </div>
+        </div>
+
+        <div class="cta">
+          <h3>⚡ Tired of Copying Console Logs &amp; Failed API Calls Manually?</h3>
+          <p>
+            Install <strong>FixPacket</strong> (our live Chrome Extension) to capture screenshot + console errors + failed network payloads with 1 click, or grab the <strong>Zero-Backend Indie Shipping Kit</strong> (MV3 starter + Gumroad license verifier + CWS preflight CLI + AGENTS.md / CLAUDE.md configs).
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-amber" href="https://chromewebstore.google.com/detail/aeoneefmlabomggfjonapljhbljdmcfh" target="_blank" rel="noopener">🧩 Install FixPacket (Chrome Store)</a>
+            <a class="btn btn-outline" href="https://weiwave3.gumroad.com/l/zero-backend-kit/LAUNCH25" target="_blank" rel="noopener">🚀 Zero-Backend Shipping Kit ($6.75)</a>
+            <a class="btn btn-outline" href="https://weiwave3.gumroad.com/l/dpxrvc" target="_blank" rel="noopener">🎁 Free $0+ Starter Pack</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { STACK_PRESETS, buildBugPrompt } from './prompt-builder.js';
+
+    const $ = (id) => document.getElementById(id);
+    STACK_PRESETS.forEach((s) => {
+      const opt = document.createElement('option');
+      opt.value = s; opt.textContent = s;
+      $('stackSelect').appendChild(opt);
+    });
+
+    function render() {
+      const res = buildBugPrompt({
+        stack: $('stackSelect').value,
+        summary: $('summaryInput').value,
+        expected: $('expectedInput').value,
+        actual: $('actualInput').value,
+        consoleError: $('consoleInput').value,
+        failedNetwork: $('networkInput').value,
+        reproSteps: $('reproInput').value,
+        redact: $('redactChk').checked,
+        requireRegressionTest: $('testChk').checked
+      });
+      $('promptOut').textContent = res.prompt;
+      $('redactBadge').textContent = `🛡️ ${res.redactedCount} secret(s) redacted locally · ${res.charCount} chars`;
+    }
+
+    $('loadSampleBtn').addEventListener('click', () => {
+      $('stackSelect').value = STACK_PRESETS[0];
+      $('summaryInput').value = 'Checkout button stays stuck in loading state when /api/checkout returns 500';
+      $('expectedInput').value = 'Show a friendly error toast and re-enable the Pay button';
+      $('actualInput').value = 'Uncaught TypeError leaves isSubmitting=true permanently';
+      $('consoleInput').value = 'TypeError: Cannot read properties of undefined (reading "sessionId") at CheckoutForm.tsx:84:19';
+      $('networkInput').value = 'POST https://app.example.com/api/checkout 500\nAuthorization: Bearer eyJhbGciOiJIUzI1NiJ9.payload12345678.signature98765\nX-Api-Key: sk-live1234567890abcdef\nUser: dev.buyer@example.com';
+      $('reproInput').value = '1. Add item to cart\n2. Click Pay Now while backend returns 500';
+      render();
+    });
+
+    $('clearBtn').addEventListener('click', () => {
+      ['summaryInput', 'expectedInput', 'actualInput', 'consoleInput', 'networkInput', 'reproInput'].forEach((id) => { $(id).value = ''; });
+      render();
+    });
+
+    $('copyBtn').addEventListener('click', async () => {
+      const txt = $('promptOut').textContent;
+      try { await navigator.clipboard.writeText(txt); } catch {
+        const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      }
+      $('copyToast').textContent = '✅ Prompt copied — paste directly into Claude Code or Cursor!';
+      setTimeout(() => { $('copyToast').textContent = ''; }, 3000);
+    });
+
+    ['stackSelect', 'summaryInput', 'expectedInput', 'actualInput', 'consoleInput', 'networkInput', 'reproInput', 'redactChk', 'testChk'].forEach((id) => {
+      $(id).addEventListener('input', render);
+      $(id).addEventListener('change', render);
+    });
+
+    $('loadSampleBtn').click();
+  </script>
+</body>
+</html>
